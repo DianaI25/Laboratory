@@ -9,8 +9,10 @@ public class LoginPanel extends JPanel {
     public JButton loginButton;
     public JPasswordField passwordField;
     public JTextField usernameField;
+    private LoginManager loginManager;
 
     public LoginPanel() {
+        LoginManager loginManager = new LoginManager();
         this.passwordField = new JPasswordField();
         this.usernameField = new JTextField();
 
@@ -32,6 +34,6 @@ public class LoginPanel extends JPanel {
     }
 
     public void isLoginSuccessful() throws IllegalAccessException {
-            LoginManager.login(this.usernameField.getText(),  this.passwordField.getText());
+            loginManager.login(this.usernameField.getText(),  this.passwordField.getText());
     }
 }

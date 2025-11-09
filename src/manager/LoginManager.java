@@ -3,11 +3,18 @@ package manager;
 import entity.User;
 import repository.UserRepository;
 
+import java.util.List;
 import java.util.Scanner;
 
 public class LoginManager {
 
-    public static String readUsernameFromKeyboard() {
+    UserRepository userRepository;
+
+    public LoginManager() {
+        this.userRepository = new UserRepository();
+    }
+
+    public String readUsernameFromKeyboard() {
         System.out.print("Enter your username: ");
         Scanner scanner = new Scanner(System.in);
         String username = scanner.nextLine(); // will return the line introduced from keyboard
@@ -15,7 +22,7 @@ public class LoginManager {
         return username;
     }
 
-    public static String readPasswordFromKeyboard() {
+    public String readPasswordFromKeyboard() {
         System.out.print("Enter your password: ");
         Scanner scanner = new Scanner(System.in);
         String password = scanner.nextLine();
@@ -27,7 +34,7 @@ public class LoginManager {
         We implement the login for a single user object. The login method will return 1 if the user has
         provided correct credentials and -1 otherwise.
      */
-    public static int login(User user, String inputUsername, String inputPassword) {
+    public int login(User user, String inputUsername, String inputPassword) {
         if (user.getUsername().equals(inputUsername) && user.getPassword().equals(inputPassword)) {
             return 1; // we return a successful code
         }
@@ -39,7 +46,7 @@ public class LoginManager {
         Java allows us to have methods with the same name and different parameters hence we can use the same
         method name and give an array of users as parameter
      */
-    public static int login(User[] users, String inputUsername, String inputPassword) {
+    public int login(User[] users, String inputUsername, String inputPassword) {
 
         for (int i = 0; i < users.length; i++) {
             if (login(users[i], inputUsername, inputPassword) == 1) {
@@ -52,20 +59,20 @@ public class LoginManager {
         return -1;
     }
 
-    public static User login(String inputUsername, String inputPassword) throws IllegalAccessException {
+    public User login(String inputUsername, String inputPassword) throws IllegalAccessException {
 
-        User[] users = UserRepository.getAllUsers();
+        List<User> users = this.userRepository.getAllUsers();
 
-        for (int i = 0; i < users.length; i++) {
-            if (login(users[i], inputUsername, inputPassword) == 1) {
+        for (int i = 0; i < users.size(); i++) {
+            if (login(users.get(i), inputUsername, inputPassword) == 1) {
                 System.out.println("You logged in successfully!");
-                return users[i];
+                return users.get(i);
             }
         }
         throw new IllegalAccessException("Invalid username or password");
     }
 
-    public static void loginWithAttemptCount(User[] users, int numberOfAttempts) {
+    public void loginWithAttemptCount(User[] users, int numberOfAttempts) {
         int countAttempt = 0;
 
         while (countAttempt < numberOfAttempts) {
