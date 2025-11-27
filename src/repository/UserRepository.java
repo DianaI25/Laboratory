@@ -1,6 +1,6 @@
 package repository;
 
-import entity.User;
+import entity.Listener;
 import manager.DatabaseConnectionManager;
 
 import java.sql.*;
@@ -12,22 +12,21 @@ public class UserRepository {
     private static String INSERT_USER_QUERY = "INSERT INTO users (username, password) VALUES (?, ?)";
     private static String SELECT_ALL_USERS_QUERY = "SELECT * FROM users";
 
-    private static User[] users = {
-            new User("User1", "password1"),
-            new User("User2", "password2"),
-            new User("User3", "password3")
+    private static Listener[] users = {
+            new Listener("User1", "password1"),
+            new Listener("User2", "password2"),
+            new Listener("User3", "password3")
     };
 
-    public List<User> getAllUsers() {
-        List<User> users = new ArrayList<>();
+    public List<Listener> getAllUsers() {
+        List<Listener> users = new ArrayList<>();
 
         try (Connection conn = DatabaseConnectionManager.getConnection();
              Statement stmt = conn.createStatement();
              ResultSet rs = stmt.executeQuery(SELECT_ALL_USERS_QUERY)) {
 
             while (rs.next()) {
-                User user = new User(
-                        rs.getInt("id"),
+                Listener user = new Listener(
                         rs.getString("username"),
                         rs.getString("password")
                 );

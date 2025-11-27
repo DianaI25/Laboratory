@@ -1,6 +1,6 @@
 package manager;
 
-import entity.User;
+import entity.Listener;
 import repository.UserRepository;
 
 import java.util.List;
@@ -34,7 +34,7 @@ public class LoginManager {
         We implement the login for a single user object. The login method will return 1 if the user has
         provided correct credentials and -1 otherwise.
      */
-    public int login(User user, String inputUsername, String inputPassword) {
+    public int login(Listener user, String inputUsername, String inputPassword) {
         if (user.getUsername().equals(inputUsername) && user.getPassword().equals(inputPassword)) {
             return 1; // we return a successful code
         }
@@ -46,7 +46,7 @@ public class LoginManager {
         Java allows us to have methods with the same name and different parameters hence we can use the same
         method name and give an array of users as parameter
      */
-    public int login(User[] users, String inputUsername, String inputPassword) {
+    public int login(Listener[] users, String inputUsername, String inputPassword) {
 
         for (int i = 0; i < users.length; i++) {
             if (login(users[i], inputUsername, inputPassword) == 1) {
@@ -59,9 +59,9 @@ public class LoginManager {
         return -1;
     }
 
-    public User login(String inputUsername, String inputPassword) throws IllegalAccessException {
+    public Listener login(String inputUsername, String inputPassword) throws IllegalAccessException {
 
-        List<User> users = this.userRepository.getAllUsers();
+        List<Listener> users = this.userRepository.getAllUsers();
 
         for (int i = 0; i < users.size(); i++) {
             if (login(users.get(i), inputUsername, inputPassword) == 1) {
@@ -72,7 +72,7 @@ public class LoginManager {
         throw new IllegalAccessException("Invalid username or password");
     }
 
-    public void loginWithAttemptCount(User[] users, int numberOfAttempts) {
+    public void loginWithAttemptCount(Listener[] users, int numberOfAttempts) {
         int countAttempt = 0;
 
         while (countAttempt < numberOfAttempts) {

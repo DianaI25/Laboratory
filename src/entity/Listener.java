@@ -1,18 +1,21 @@
 package entity;
 
-public class User {
+import java.util.List;
+
+public class Listener {
 
     private int id;
     private String username;
     private String password;
+    private List<Playlist> playlist;
 
-    public User(int id, String username, String password) {
+    public Listener(int id, String username, String password) {
         this.username = username;
         this.password = password;
         this.id = id;
     }
 
-    public User(String inputUsername, String inputPassword) {
+    public Listener(String inputUsername, String inputPassword) {
         this.username = inputUsername;
         this.password = inputPassword;
     }
@@ -39,7 +42,7 @@ public class User {
         this.password = password;
     }
 
-    public static int changeUserPassword(User user, String inputOldPassword, String newPassword) {
+    public static int changeUserPassword(Listener user, String inputOldPassword, String newPassword) {
         String oldPassword = user.getPassword();
 
         if (!user.getPassword().equals(inputOldPassword)) {
